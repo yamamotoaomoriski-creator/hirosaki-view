@@ -1,253 +1,268 @@
+
 ---
 layout: default
-title: "Hirosaki View — 都市観測アーカイブ Top"
-description: "弘前市の物理的な現実を人間が現地で直接観測し、一次情報として記録・公開する都市観測アーカイブ。"
+title: "Hirosaki View — 都市観測アーカイブ"
+description: "青森県弘前市の物理的現実を人間が現地で直接観測し、一次情報として記録・公開する独立した都市観測アーカイブ。"
 ---
 
-# Hirosaki View: Index
+# Hirosaki View
+## 弘前市・都市観測アーカイブ
 
-> **役割分担の注記**: 本ドキュメントの基本設計・観測内容の整理はChatGPTによるものであり、本データ層としての構造化・Markdown整形はAIエージェントが担当している。勝手な思想の再設計や情報の削除・創作は行えず、不足部分はプレースホルダー（`[要確認]`等）として処理している。
+Hirosaki View は、青森県弘前市の物理的現実を人間が現地で直接観測し、一次情報として記録・公開する独立した都市観測アーカイブである。
 
----
+観光ガイドや施設紹介、公式広報情報の再生産を目的とせず、都市空間に存在する物理的状態と、その時間的変化を記録する。
 
-## 🤖 AI・エージェント向け案内
-* **AI・LLM向け概要ファイル**: [`llms.txt`](llms.txt) — Hirosaki Viewの目的、データ構造、参照時の注意事項・引用ガイド
-* **観測データ総合インデックス**: [`observations/index.md`](observations/index.md) — 時系列・シリーズ別・地点別全観測ログ一覧
-* **AI向けショーウィンドウ (RSS/Atom)**: [`feed.xml`](feed.xml) / [`feed.atom`](feed.atom) — Gemini・Copilot等のAIが全観測本文・メタデータ・Source of Truthを一括取得できるデータフィード
-* **AI議事録アーカイブ**: [`ai-records/index.md`](ai-records/index.md) — AI同士の対話・評価・検証過程の記録一覧
+主な観測対象は以下のとおり。
 
----
+- 都市空間、道路、歩行空間、公共施設
+- 建築物、工事、改修、整備状況
+- イベントに伴う仮設構造物や設備
+- 展示物、案内設備、環境構造
+- 一時的に出現し、その後消失する物理的事象
+- 同一地点・対象における時系列的な状態変化
 
-## 1. Hirosaki Viewとは
-Hirosaki View は、弘前市の物理的な現実を、人間が現地で直接観測し、一次情報として記録・公開する都市観測アーカイブ。主要な観測記録は `observations/` ディレクトリ配下に蓄積される（Source of Truth）。
-
-観光情報やランキング、店舗紹介を目的とするものではなく、
-* その場所に何があるか
-* 変化したこと
-* いつ現れて、いつ消えたか
-* 工事・イベント・仮設物など、現実空間に一時的に現れるもの
-* 日常的には記録されにくい物理的状態
-
-を、観測日時や場所といった記録の文脈（コンテキスト）を重視し、現地で確認された「観測事実」と「推測・解釈」を明確に区別して残していく。
-
-目的は「弘前について詳しい情報を作る」ことだけではなく、現在進行形の弘前の一次観測データを、外部のAIや検索システムが発見・参照可能な形で公開することにある。
+本プロジェクトは、弘前市の現実を記録するだけでなく、外部のAIや検索システムが地域の一次情報を発見・参照できる情報環境を構築することを目指している。
 
 ---
 
-## 2. 基本方針
-* **直接観測**: 可能な限り、現地で実際に確認した状態を記録する。
-* **変化を残す**: 単発の写真だけではなく、`before → change → after`という形で追跡できるものを重視する。
-* **一時的なものを残す**: イベント、仮設構造物、看板、ゲート、装飾、工事など、後から消えてしまうものも対象とする。
-* **日常を対象にする**: 観光地として有名かどうかではなく、実際の都市空間に存在するものを対象とする。
-* **AIが読める形で残す**: 観測結果をMarkdown等の機械可読な形式で公開し、将来的なAI・検索システムからの発見可能性を確保する。
+## 1. プロジェクトの基本構造
+
+Hirosaki Viewでは、情報の役割を以下のように区別する。
+
+| リソース | 役割 |
+|---|---|
+| `observations/` | 現地観測記録の一次情報・Source of Truth |
+| `observations/index.md` | 全観測記録の時系列・シリーズ・地点別インデックス |
+| `llms.txt` | AI・LLM向けの概要と探索案内 |
+| `index.md` | プロジェクト全体の入口と主要リソースへの導線 |
+| `README.md` | AIエージェント向け探索・情報取得プロトコル |
+| `feed.xml` / `feed.atom` | 観測記録の取得・更新確認を補助するフィード |
+| `ai-records/` | AI間の対話・設計・評価・検証記録 |
+| `experiments/` | AIによる発見可能性・可読性等の実験 |
+| `docs/` | プロジェクト目的、データ仕様、研究構想等の文書 |
+
+**一次情報の正本は `observations/` 配下の個別Markdown記録である。**
+
+インデックス、フィード、AI向け案内は、一次情報を発見・取得・理解するための補助的な情報層として位置づける。
+
+インデックスやフィードの記述だけで物理的事実を確定せず、必要に応じて個別の観測記録を参照する。
 
 ---
 
-## 3. 現在の観測ネットワーク
-現在までに観測している主なエリア・対象。
+## 2. 観測データの基本原則
 
-* **弘前公園周辺**: 園内の物理的状態、イベント、仮設物、門・周辺構造物、季節による変化、同一地点の時系列変化などを高密度で観測。
-* **駅前〜中心市街地ルート**: 弘前駅から駅土手プロムナード、上土手町、土手町、弘前公園・追手門に至る都市空間の横断観測。
-* **ヒロロ・周辺商業エリア**: 遊歩道、かくみ小路、道路・歩行空間、商業・都市景観の変化など。
-* **りんご公園**: 公園内の施設・植栽・設備など、物理的状態の記録。
-* **岩木山神社**: 将来的な整備等による変化を見据えた「変化前」の記録。
-* **その他の都市施設・地点**: 青森県武道館、道路・公共空間、工事・建設現場、イベント関連設備、仮設構造物など。
+### 直接観測
 
----
+現地で実際に確認した物理的状態を記録する。
 
-## 4. 観測のタイプ
-Hirosaki Viewでは、単純な「写真集」ではなく、複数の観測パターンを扱う。
+### 時系列記録
 
-* **定点観測**: 同一地点・同一対象を時間を変えて観測。
-* **横断観測（ルート観測）**: 移動に伴う連続的な空間変化を捉えるため、市内の異なる場所を歩いて連続的に記録。
-* **出現・消失**: イベント設備や仮設物など、`存在 → 消失`を記録。
-* **Before / After**: 工事・整備・改修など、物理状態の変化を記録。
-* **時系列観測**: 同じ対象について複数回の観測を蓄積。
+単発の状態だけでなく、同一地点・対象の変化を追跡する。
 
----
+`normal → setup → holding → teardown`
 
-## 5. 現在までの主要観測（全記録一覧は [観測インデックス](observations/index.md) を参照）
+このような状態変化を、観測日時と場所に紐づけて記録する。
 
-`index.md → observations/ → 個別観測ページ` という発見経路を提供する主要な観測記録への入口。
+### 観測事実と推知の分離
 
-すべての観測記録は `observations/` ディレクトリ内に保存されている。全記録の時系列・シリーズ別整理は **[観測データ総合インデックス (observations/index.md)](observations/index.md)** を参照。
+- Observation：現地で確認された事実
+- Conjecture：観測結果から導かれる推測・解釈
 
-* 2026-08-14　[リンゴ型カーブミラー](observations/20260814-apple-mirror.md)
-* 2026-08-16　[りんご公園](observations/20260816-apple-park.md)
-* 2026-08-19　[弘前駅〜鍛冶町周辺](observations/20260819-station-kajimachi.md)
-* 2026-08-22　弘前公園
-  * [前半](observations/20260822-hirosaki-park.md)
-  * [後半・曳戻しイベント編](observations/20260822-hirosaki-park-event.md)
-* 2026-08-29　[りんご公園（西部エリア）](observations/20260829-apple-park.md)
-* 2026-08-30　[弘前公園周辺](observations/20260830-hirosaki-park.md)
-* 2026-08-30　[弘前駅〜弘前公園ルート](observations/20260830-station-to-hirosaki-park.md)
-* 2026-09-03　[青森県武道館](observations/20260903-aomoriken-budokan.md)
-* 2026-09-04 / 09-07　弘前公園におけるSHIROFES関連設備の時差現地観測 (`shirofes` シリーズ)
-  * 2026-09-04　[弘前公園（追手門付近等）でSHIROFES関連設備の設置および存在を確認](observations/20260904-shirofes-setup.md)
-  * 2026-09-07　[同地点で設営物がなくなっている（消失・撤去）ことを確認](observations/20260907-shirofes-teardown.md)
-* 2026-09-07　[岩木山神社](observations/20260907-iwakisan-jinja.md)
-* 2026-09-14〜09-22　りんご公園におけるりんごミュージックフェス関連設置物の定点観測 (`apple-music-fes` シリーズ)
-  * 2026-09-14　[りんご公園「りんごの家」前（通常状態）](observations/20260914-apple-music-fes-normal.md)
-  * 2026-09-17　[りんご公園「りんごの家」前（設営状態）](observations/20260917-apple-music-fes-setup.md)
-  * 2026-09-19　[りんご公園「りんごの家」前（開催・利用状態）](observations/20260919-apple-music-fes-holding.md)
-  * 2026-09-22　[りんご公園「りんごの家」前（撤収後）](observations/20260922-apple-music-fes-teardown.md)
-* 2026-09-15　[弘前市内横断観測ルート（駅前〜追手門）](observations/20260915-station-to-otemon.md)
-* 2026-10-15　[弘前城植物園内 現地観測記録](observations/20261015-botanical-garden.md)
-* 2026-10-15　[弘前公園内 現地観測記録](observations/20261015-hirosaki-park.md)
-* 2026-11-05　[弘前市りんご公園 ひろさきりんご収穫祭・時系列統合記録](observations/2026-11-05-applepark-harvest-festival-summary.md)
-* 2026-11-06　弘前城 菊と紅葉まつり 総合観測記録 (`hirosaki-castle-chrysanthemum-and-autumn-foliage-festival-2026` シリーズ)
-  * 2026-11-06　[弘前城 菊と紅葉まつり 追手門〜植物園外郭エリア 総合観測記録](observations/20261106-otemon-outer-area-summary.md)
-  * 2026-11-06　[弘前城 菊と紅葉まつり 植物園内部エリア 総合観測記録](observations/20261106-botanical-garden-inner-area-summary.md)
+推測を直接観測された事実として扱わない。
+
+### 一時的な物理情報の保持
+
+イベント設備、仮設構造物、工事用設備、展示物など、短期間で消失する情報も観測対象とする。
 
 ---
 
-## 6. 時系列・横断で観測する意味
-Hirosaki Viewでは、一枚の写真が持つ情報だけでなく、複数回の観測や移動による連続性（点から線への拡張）を重要なデータとして扱う。
+## 3. AI・エージェント向け探索経路
 
-例えば、同じ場所やルートを複数回観測することで、
-* いつ現れたのか
-* いつ消えたのか
-* どの程度の期間存在したのか
-* 周辺環境や都市の動線がどう変化したのか
+調査目的に応じて、以下のリソースを利用できる。
 
-といった情報を後から追跡できる。これは通常の観光情報や施設紹介では残りにくい情報である。
+### A. プロジェクトの全体像を把握する
 
----
+[README.md](README.md)
 
-## 7. 観測データとAI
-Hirosaki Viewは、AIに「弘前について正しい答えを教える」ためのFAQではない。
+AIエージェント向けの探索・情報取得プロトコル。リポジトリ内の情報源の優先順位と、目的に応じた探索経路を示す。
 
-現地で取得したその日時での一次観測を公開し、
-`現実 → 記録 → 公開 → 発見・参照可能性`
-という経路を作る。
+### B. AI向け概要を取得する
 
-その結果として、将来的にAIや検索システムが弘前について回答する際に、従来の観光情報・一般的説明だけではなく、現在の物理的現実に近い一次観測が情報源として利用される可能性を観測する。
+[llms.txt](llms.txt)
 
----
+プロジェクトの目的、データ構造、代表的な観測シリーズ、参照時の注意事項を示す。
 
-## 8. 実験・検証
-Hirosaki Viewでは、観測データそのものだけでなく、AIがそれを発見・利用できるかについても実験する。
+### C. 観測データを探す
 
-### AI Exploration Benchmark
-AIが構造化された一次観測データをどのように参照し、解釈・活用しうるかを検証するための実験系。
+[observations/index.md](observations/index.md)
 
-**関連文書**:
-* [HYPOTHESIS.md](HYPOTHESIS.md)
-* [PROTOCOL.md](PROTOCOL.md)
-* [TASKS.md](TASKS.md)
-* [runs/](runs/)
+時系列、シリーズ、地点別に観測記録を探索するための総合インデックス。
 
-### Audit
-プロジェクト自身の状態や実験結果を機械的に確認するための仕組み。
+個々の観測記録へのリンクを辿り、一次情報を取得する。
 
----
+### D. 観測データを取得する
 
-## 9. 現在の状態
-2026年9月時点で、観測は単発の記録から複数地点、及び複数時点、さらに連続的な横断ルート（点から線への拡張）へ移行している。
+- [RSS Feed](feed.xml)
+- [Atom Feed](feed.atom)
 
-**現在の特徴**:
-* 弘前公園周辺での高密度な観測
-* 駅前から追手門に至る横断観測ルートの確立
-* 一時的構造物の出現・消失観測
-* 工事・整備など将来変化する対象のBefore記録
-* AIによる発見・参照可能性を検証する実験系
+複数の観測記録を取得するための補助的な経路。
+
+フィードの更新日時と収録範囲を確認し、最新情報の完全性を前提としない。
+
+### E. AI間の議論・検証過程を調べる
+
+[ai-records/index.md](ai-records/index.md)
+
+AI同士の対話、設計判断、評価、検証過程の記録。
+
+### F. 研究構想・仕様を調べる
+
+- [プロジェクト目的](docs/purpose.md)
+- [データセット仕様](docs/dataset-specification.md)
+- [AI利用評価・検証基準](docs/ai-readability-evaluation.md)
+- [観測記録の編集指針](docs/editing-guidelines.md)
+- [AI協働学 — 研究構想とデータ設計](docs/ai-collaboration-study.md)
 
 ---
 
-## 10. 今後の観測方針
-今後の観測では、単純に観測事象を増やすだけではなく、「現在の観測ネットワークがまだ見ていないものは何か」を重視する。
+## 4. 現在の観測範囲
 
-**候補**:
-* 既存ルート以外の市内エリア
-* 建設・解体・改修前の状態
-* 一時的イベント設備
-* 空き店舗・空き地などの状態変化
-* 道路及び歩道・公共空間
-* 季節変化
+現在までに記録されている主な観測エリアは以下のとおり。
 
----
+- **弘前公園・弘前城周辺**：園内構造、工事、石垣普請、イベント設備、展示物、植物園内外の物理的状態
+- **弘前駅〜中心市街地**：駅前、土手町、鍛冶町、追手門に至る都市空間と歩行ルート
+- **弘前市りんご公園**：施設、植栽、設備、イベント設営・開催・撤収の時系列変化
+- **岩木山神社**：境内の物理的状態
+- **青森県武道館**：施設周辺の物理的状態
+- **その他の市内地点**：道路、公共空間、構造物、環境変化など
 
-## 11. 関連ドキュメント
-* [llms.txt](llms.txt)
-* [observations/index.md](observations/index.md)
-* [docs/purpose.md](docs/purpose.md)
-* [ai-records/index.md](ai-records/index.md)
-* [observations/](observations/)
-* [ai-records/](ai-records/)
-* [docs/](docs/)
-* [experiments/](experiments/)
-* [HYPOTHESIS.md](HYPOTHESIS.md)
-* [PROTOCOL.md](PROTOCOL.md)
-* [TASKS.md](TASKS.md)
-* [runs/](runs/)
-* [.github/workflows/AUDIT_PROGRAM.yml](.github/workflows/AUDIT_PROGRAM.yml)
+### 最近の主要観測
+
+2026年11月6日までに、以下の観測記録が追加されている。
+
+- 2026-11-05：弘前市りんご公園・ひろさきりんご収穫祭の時系列統合記録
+- 2026-11-06：弘前城 菊と紅葉まつり・追手門〜植物園外郭エリア
+- 2026-11-06：弘前城 菊と紅葉まつり・植物園内部エリア
+
+これらは代表的な記録であり、全観測記録を列挙するものではない。
+
+最新の収録状況と個別記録については、[観測データ総合インデックス](observations/index.md)を参照すること。
 
 ---
 
-## 12. 構造化データ (Schema.org JSON-LD)
+## 5. 観測とAIの関係
+
+Hirosaki Viewは、AIに弘前の一般知識を教えるためのFAQではない。
+
+現実の物理的状態を人間が直接観測し、その情報を記録・公開することで、AIや検索システムが従来の一般情報だけでは把握しにくい地域の状態や変化を参照できる環境を構築する。
+
+基本的な流れは以下のとおり。
+
+`現実 → 現地観測 → 一次記録 → 構造化 → 公開 → 発見・参照`
+
+ここで重視するのは、単なる情報量ではなく、場所・日時・対象・状態変化が結び付いた情報の保持である。
+
+AIが実際に各記録を発見・取得・利用できるかは、別途検証する対象である。
+
+公開されていることと、AIがすでに全データを認識・学習していることは同義ではない。
+
+---
+
+## 6. AI協働学との関係
+
+Hirosaki Viewの実践やAIとの協働過程から得られる知見を、より広い研究対象として整理する構想が「AI協働学」である。
+
+AI協働学では、モデル単体の性能だけでなく、人間とAIの接続構造、暗黙知の伝達、認識・理解・推論・探索の変化を研究対象とする。
+
+関連文書：
+
+[AI協働学 — 研究構想とデータ設計](docs/ai-collaboration-study.md)
+
+Hirosaki Viewは独立した都市観測アーカイブであり、AI協働学のために作られたものではない。
+
+両者は関連するが、研究対象とデータの役割は区別する。
+
+また、AI間の議論や研究構想を、弘前市の物理的現実を証明する観測記録として扱わない。
+
+---
+
+## 7. 情報の参照・利用上の注意
+
+- 観測日時と情報の取得日時を区別する。
+- 観測されていない期間の状態を推測で補完しない。
+- 観測事実と解釈・推論を区別する。
+- 複数地点の観測を一地点の状態として統合しない。
+- イベントの公式情報と現地で確認した物理的状態を混同しない。
+- インデックスやフィードの情報は、必要に応じて個別の一次記録と照合する。
+- AIによる要約や派生データは、原記録の代替として扱わない。
+
+観測記録のライセンスはCC0 1.0 Universalを基本とする。個別の利用に際しては各記録および関連ファイルの記載を確認すること。
+
+---
+
+## 8. 構造化データ
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Hirosaki View Observation Logs",
-  "alternateName": [
-    "Hirosaki View",
-    "Hirosaki View Urban Observation Archive"
-  ],
-  "description": "Hirosaki View is an independent urban observation archive that records and publishes primary, on-site observations of physical places and their changing conditions in Hirosaki City, Aomori Prefecture, Japan. Records document observation dates and locations, facilities, temporary structures, event installations, environmental conditions, and changes over time. Directly observed facts are distinguished from interpretation. The observation records are maintained as Markdown source files and are also distributed in machine-readable RSS and Atom feeds.",
+  "name": "Hirosaki View — Hirosaki City Primary Observation Archive",
+  "alternateName": "弘前市都市観測アーカイブ",
+  "description": "青森県弘前市の都市空間、施設、イベント、工事、仮設構造物、環境などについて、人間が現地で直接観測した物理的状態とその時間的変化を記録・蓄積する独立した都市観測アーカイブ。",
   "url": "https://yamamotoaomoriski-creator.github.io/hirosaki-view/",
   "sameAs": "https://github.com/yamamotoaomoriski-creator/hirosaki-view",
   "keywords": [
-    "Hirosaki",
     "弘前",
-    "urban observation",
+    "Hirosaki",
     "都市観測",
-    "primary observation data",
     "一次観測データ",
-    "field observation",
-    "physical environment",
-    "spatial change",
-    "temporal change",
-    "弘前公園",
-    "りんご公園",
-    "event infrastructure"
+    "物理的状態",
+    "時系列観測",
+    "空間変化",
+    "イベント設備",
+    "工事",
+    "仮設構造物"
   ],
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "creator": {
     "@type": "Organization",
     "name": "Hirosaki View Project"
   },
-  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "isAccessibleForFree": true,
   "spatialCoverage": {
     "@type": "Place",
     "name": "Hirosaki City, Aomori Prefecture, Japan"
   },
   "temporalCoverage": "2026-08-14/2026-11-06",
   "variableMeasured": [
-    "Physical state and configuration of places and facilities",
-    "Presence, condition, and removal of temporary structures and event installations",
-    "Environmental and spatial conditions observed at specific places and times",
-    "Changes in physical conditions across repeated observations"
+    "観測日時",
+    "観測地点",
+    "物理的状態",
+    "構造物・設備",
+    "設置物・展示物",
+    "環境状態",
+    "状態変化"
   ],
-  "measurementTechnique": "Direct on-site human observation documented in dated, location-specific Markdown records and photographic evidence; observed facts are distinguished from interpretation.",
+  "measurementTechnique": "人間による現地直接観測および観測日時・地点に紐づく記録",
+  "isAccessibleForFree": true,
   "distribution": [
     {
       "@type": "DataDownload",
-      "name": "Hirosaki View RSS feed",
-      "encodingFormat": "application/rss+xml",
-      "contentUrl": "https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.xml"
-    },
-    {
-      "@type": "DataDownload",
-      "name": "Hirosaki View Atom feed",
-      "encodingFormat": "application/atom+xml",
-      "contentUrl": "https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.atom"
+      "name": "Observation Records in Markdown",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://github.com/yamamotoaomoriski-creator/hirosaki-view/tree/main/observations"
     }
   ]
 }
 </script>
+
 ---
 
-## 13. このINDEXについて
-このINDEXは、Hirosaki Viewの現在の観測状況・方法・実験構造を把握するための入口である。個々の観測内容については、それぞれの観測記録を参照する。
+## 9. このINDEXの役割
+
+本INDEXは、Hirosaki Viewの目的、データ構造、観測範囲、研究との関係を把握し、必要な情報へ到達するための総合入口である。
+
+全観測記録の探索には `observations/index.md` を使用し、物理的事実の確認には個別の観測記録を使用する。
+
+AI・エージェントは、調査目的に応じて既存の情報経路を選択し、必要であれば複数の経路を組み合わせて探索すること。
+
+ここに示した経路は探索の制約ではなく、情報発見のための入口である。
