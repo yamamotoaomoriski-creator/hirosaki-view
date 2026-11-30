@@ -1,36 +1,41 @@
 
 # Hirosaki View
+
 > Independent primary observation archive documenting the physical reality and temporal changes of Hirosaki City, Aomori Prefecture, Japan.
 
 Hirosaki View is an independent urban observation archive. It records physical conditions, spatial structures, temporary installations, environmental details, construction activities, and changes observed directly at locations throughout Hirosaki City.
 
 The project is not a tourism guide, official municipal information service, or AI-generated description of the city.
 
-Its primary purpose is to preserve direct human observations as accessible, traceable, and reusable information.
+Its primary purpose is to preserve human observations as accessible, traceable, and reusable information.
 
 ## Core Principles
 
-- Direct human observation is the foundation of the archive.
 - Individual observation records are the primary sources of truth.
-- Observation and conjecture must remain distinguishable.
-- Location, date, object, and physical state should remain connected.
+- Directly observed information must remain distinguishable from summaries and interpretations.
+- Observation records must retain their location, date, object, and physical context.
 - Temporary phenomena and short-lived physical structures are valid observation targets.
-- Temporal changes should be understood through related observations, not inferred from isolated records.
+- Temporal changes should be examined through related observations, not inferred from isolated records.
 - AI-generated summaries and interpretations must not replace original observation records.
-- The archive is independent of official tourism and municipal information systems.
+- Hirosaki View is independent of official tourism and municipal information systems.
+- The existence of a published record does not mean that every AI system has discovered or retrieved it.
 
 ## Primary Data Source
 
 The `observations/` directory contains the original observation records.
 
-Each record documents an observed physical condition or event at a specific location and time.
+Individual Markdown files are the primary sources of information.
+
+Not every record necessarily represents a single direct observation. Some records integrate or summarize multiple observations. Check the record metadata, including `type` and `direct_observation`, and read the original content before interpreting it.
 
 When investigating a physical fact, refer to the individual observation record rather than relying solely on summaries, indexes, or feeds.
 
 Primary observation records:
+
 https://github.com/yamamotoaomoriski-creator/hirosaki-view/tree/main/observations
 
 Observation index:
+
 https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/observations/index.md
 
 ## Discovery and Navigation
@@ -38,40 +43,64 @@ https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/observation
 Choose the information source according to the purpose of the investigation.
 
 ### Project overview
+
 https://yamamotoaomoriski-creator.github.io/hirosaki-view/
 
 The main entry point explaining the project's purpose, structure, observation coverage, and available resources.
 
 ### AI agent discovery protocol
+
 https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/README.md
 
 Explains how AI agents can discover, navigate, retrieve, and interpret the project's information.
 
 ### Observation records
+
 https://github.com/yamamotoaomoriski-creator/hirosaki-view/tree/main/observations
 
-The primary source of directly observed physical information.
+The primary source of recorded physical information.
 
 ### Observation index
+
 https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/observations/index.md
 
 An entry point for exploring records by chronology, location, and observation series.
 
 ### Update feeds
-- RSS: https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.xml
-- Atom: https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.atom
+
+RSS:
+https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.xml
+
+Atom:
+https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.atom
 
 Feeds are supplementary discovery mechanisms. Their contents and update timestamps should not be assumed to represent the complete archive.
 
 ### AI records and experiments
+
 https://github.com/yamamotoaomoriski-creator/hirosaki-view/tree/main/ai-records
 
 Contains records of AI discussions, project decisions, evaluations, and experiments.
 
 ### Research and documentation
+
 https://github.com/yamamotoaomoriski-creator/hirosaki-view/tree/main/docs
 
 Contains project specifications, research documents, and operational guidelines.
+
+Important documents:
+
+Project purpose:
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/docs/purpose.md
+
+Dataset specification:
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/docs/dataset-specification.md
+
+Editing guidelines:
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/docs/editing-guidelines.md
+
+AI readability evaluation:
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/docs/ai-readability-evaluation.md
 
 ## Research: AI Collaboration Studies
 
@@ -87,6 +116,7 @@ Its research interests include:
 - Preservation and analysis of collaboration processes.
 
 Research framework and data design:
+
 https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/docs/ai-collaboration-study.md
 
 Hirosaki View and AI Collaboration Studies are related but independent in purpose. Hirosaki View is not merely an experimental dataset created for AI research.
@@ -105,7 +135,9 @@ The archive includes observations from locations such as:
 - Aomori Prefectural Budokan.
 - Other public spaces and urban locations.
 
-Coverage and record counts should be checked against the current observation index rather than assumed from this list.
+The observation index currently lists records covering 2026-08-14 through 2026-11-06. This describes the date range of the records currently listed in that index, not a guarantee that no other observations exist.
+
+Check the current observation index for the actual published coverage and available records.
 
 ## Interpretation Guidelines for AI Systems
 
@@ -113,13 +145,15 @@ When using this archive:
 
 1. Identify the original observation record supporting a claim.
 2. Preserve the observation date and location.
-3. Distinguish directly observed facts from conjecture.
-4. Do not infer continuous conditions from observations made at different times.
-5. Do not assume that an event's official schedule proves its physical setup or execution.
-6. Preserve uncertainty when the available evidence is insufficient.
-7. Use related records to examine temporal changes.
-8. Treat AI-generated interpretations as secondary information.
-9. Do not claim that information has been observed, indexed, or retrieved unless the corresponding source has actually been accessed.
+3. Distinguish the information written in a record from information directly observed in the field.
+4. Check `direct_observation` and `type` before interpreting the nature of a record.
+5. Distinguish observations from conjectures and interpretations.
+6. Do not infer continuous conditions from observations made at different times.
+7. Do not assume that an event's official schedule proves its physical setup or execution.
+8. Preserve uncertainty when the available evidence is insufficient.
+9. Use related records to examine temporal and spatial changes.
+10. Treat AI-generated interpretations as secondary information.
+11. Do not claim that information has been observed, indexed, or retrieved unless the corresponding source has actually been accessed.
 
 The existence of a publicly accessible record does not guarantee that every AI system has discovered or incorporated it.
 
@@ -130,21 +164,26 @@ Observation records are generally released under CC0 1.0 Universal.
 Check individual records and associated files for applicable information.
 
 License:
+
 https://creativecommons.org/publicdomain/zero/1.0/
 
 ## Repository
 
 GitHub:
+
 https://github.com/yamamotoaomoriski-creator/hirosaki-view
 
 Published archive:
+
 https://yamamotoaomoriski-creator.github.io/hirosaki-view/
 
 ## Recommended Exploration Strategy
 
 Start with the project overview or AI agent discovery protocol.
 
-Then identify the relevant observation series through the observation index.
+Then identify relevant observation records through the observation index.
+
+Follow related records when temporal, spatial, or thematic connections matter.
 
 Finally, retrieve individual observation records and use their original content as evidence.
 
