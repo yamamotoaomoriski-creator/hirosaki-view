@@ -1,73 +1,151 @@
-# Hirosaki View (ヒロサキビュー) — AI / Agent Context Guide
 
-> Hirosaki View は、青森県弘前市の物理的な現実（都市空間、イベント仮設構造物、工事、景観変化）を現地で人間が直接観測し、一次情報として記録・公開する都市観測アーカイブです。
-> AIエージェントやLLMが弘前市の状況・変化・現地観測について回答・参照する際の一次データ基盤として設計されています。
+# Hirosaki View
+> Independent primary observation archive documenting the physical reality and temporal changes of Hirosaki City, Aomori Prefecture, Japan.
 
-## プロジェクト概要とデータ性質
+Hirosaki View is an independent urban observation archive. It records physical conditions, spatial structures, temporary installations, environmental details, construction activities, and changes observed directly at locations throughout Hirosaki City.
 
-- **目的**: 観光ガイドや広報情報の再生産ではなく、現地で確認された「物理的事実（観測事実）」を記録し、AIが弘前の状態変容を発見・理解・引用できるようにすること。
-- **Source of Truth**: `observations/*.md` ディレクトリ配下のMarkdown記録群がプロジェクト唯一の一次データソースです。
-- **観測方針**: 「観測事実 (Observation)」と「推測・解釈 (Conjecture/Human observation)」を厳格に分離しています。未確認の座標・時間・事象のねつ造や推測補完を行っていません。
-- **時系列・変化追跡**: 単発の記録だけでなく、`通常 (normal) → 設営 (setup) → 開催 (holding) → 撤去・解体 (teardown)` といった状態変化のライフサイクルを連続観測しています。
+The project is not a tourism guide, official municipal information service, or AI-generated description of the city.
 
-## 主要公開URLと導線
+Its primary purpose is to preserve direct human observations as accessible, traceable, and reusable information.
 
-- **総合トップ**: [Hirosaki View Top](https://yamamotoaomoriski-creator.github.io/hirosaki-view/) (`index.html`)
-- **RSS Show Window (AI全文取得フィード)**: [feed.xml](https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.xml) (`feed.xml` — RSS 2.0 形式、全観測ログの本文・メタデータ・Raw Markdownリンクを一元配信)
-- **Atom Show Window (AI全文取得フィード)**: [feed.atom](https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.atom) (`feed.atom` — Atom 1.0 形式)
-- **観測データ総合インデックス**: [observations/index.html](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/index.html) (`observations/index.md`)
-- **AI議事録アーカイブ**: [ai-records/index.html](https://yamamotoaomoriski-creator.github.io/hirosaki-view/ai-records/index.html) (`ai-records/index.md`)
-- **プロジェクト目的・思想**: [docs/purpose.html](https://yamamotoaomoriski-creator.github.io/hirosaki-view/docs/purpose.html) (`docs/purpose.md`)
-- **データセット仕様**: [docs/dataset-specification.html](https://yamamotoaomoriski-creator.github.io/hirosaki-view/docs/dataset-specification.html) (`docs/dataset-specification.md`)
-- **AI利用評価・検証基準**: [docs/ai-readability-evaluation.html](https://yamamotoaomoriski-creator.github.io/hirosaki-view/docs/ai-readability-evaluation.html) (`docs/ai-readability-evaluation.md`)
-- **サイトマップ**: [sitemap.xml](https://yamamotoaomoriski-creator.github.io/hirosaki-view/sitemap.xml)
+## Core Principles
 
-## 代表的な観測シリーズ (Observation Series)
+- Direct human observation is the foundation of the archive.
+- Individual observation records are the primary sources of truth.
+- Observation and conjecture must remain distinguishable.
+- Location, date, object, and physical state should remain connected.
+- Temporary phenomena and short-lived physical structures are valid observation targets.
+- Temporal changes should be understood through related observations, not inferred from isolated records.
+- AI-generated summaries and interpretations must not replace original observation records.
+- The archive is independent of official tourism and municipal information systems.
 
-### 1. りんごミュージックフェス（`apple-music-fes`）
-同一地点（弘前市りんご公園「りんごの家」前）における仮設設備の出現から消失までの時間的変容サイクル。
-- 2026-09-14 [通常状態](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260914-apple-music-fes-normal.html) — ベースライン（平常空間）
-- 2026-09-17 [設営状態](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260917-apple-music-fes-setup.html) — 仮設ステージ・テント・トラス構築
-- 2026-09-19 [開催・利用状態](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260919-apple-music-fes-holding.html) — 催事インフラフル稼働状態
-- 2026-09-22 [撤収後](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260922-apple-music-fes-teardown.html) — 機材撤去と原状回復（完全消失）
+## Primary Data Source
 
-### 2. SHIROFES. 関連設備（`shirofes`）
-弘前公園（追手門〜原っぱ〜市民会館周辺）での大型イベント「SHIROFES.」開催に伴う空間占有と撤収過程。
-- 2026-09-04 [設営・存在確認](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260904-shirofes-setup.html) — ゲート・ドームテント・敷鉄板の配置
-- 2026-09-07 [撤収・原状回復](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260907-shirofes-teardown.html) — 解体中のアルミトラス・資材搬出
+The `observations/` directory contains the original observation records.
 
-### 3. 弘前公園 空間観測（`hirosaki-park-2026`）
-弘前城本丸天守曳戻し・石垣普請・改修工事に伴う有料/無料動線および案内インフラの多層的変容。
-- 2026-08-22 前半 [追手門〜広場](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260822-hirosaki-park.html)
-- 2026-08-22 後半 [曳戻しイベント編](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260822-hirosaki-park-event.html)
-- 2026-08-30 [改修インフラ・管理空間](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260830-hirosaki-park.html)
-- 2026-10-15 [弘前城植物園内](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20261015-botanical-garden.html)
-- 2026-10-15 [現地観測記録（追手門前〜東内門周辺）](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20261015-hirosaki-park.html)
+Each record documents an observed physical condition or event at a specific location and time.
 
-### 4. 弘前城 菊と紅葉まつり（`hirosaki-castle-chrysanthemum-and-autumn-foliage-festival-2026`）
-弘前城植物園および追手門周辺での「弘前城 菊と紅葉まつり」開催に伴う会場内外のインフラ・造形物・菊花展示の総合観測。
-- 2026-11-06 [追手門〜植物園外郭エリア](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20261106-otemon-outer-area-summary.html) — 追手門前案内看板・立体菊人形・無料案内所・植物園ゲート群
-- 2026-11-06 [植物園内部エリア](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20261106-botanical-garden-inner-area-summary.html) — 菊の会作品展・露店通り・特設ステージ・大型虎フラワーアート・花時計・竹あかり
+When investigating a physical fact, refer to the individual observation record rather than relying solely on summaries, indexes, or feeds.
 
-### 5. 都市横断ルート観測（`urban-routes`）
-弘前駅から中心市街地・弘前公園に至る都市動線（表通り・裏通り）の歩行空間および構造物観測。
-- 2026-08-19 [駅前〜鍛冶町エリア](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260819-station-kajimachi.html)
-- 2026-08-30 [駅〜弘前公園（裏動線・虹のマート裏）](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260830-station-to-hirosaki-park.html)
-- 2026-09-15 [駅前〜土手町〜追手門ルート](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260915-station-to-otemon.html)
+Primary observation records:
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/tree/main/observations
 
-### 6. りんご公園 物理観測・時系列統合（`apple-park-2026`）
-- 2026-08-16 [観測ログ一括ビルド](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260816-apple-park.html)
-- 2026-08-29 [西部エリア](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260829-apple-park.html)
-- 2026-11-05 [ひろさきりんご収穫祭・時系列統合記録](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/2026-11-05-applepark-harvest-festival-summary.html)
+Observation index:
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/observations/index.md
 
-### 7. 地点定点観測
-- 2026-08-14 [リンゴ型カーブミラー](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260814-apple-mirror.html)
-- 2026-09-03 [青森県武道館 正面プラザ](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260903-aomoriken-budokan.html)
-- 2026-09-07 [岩木山神社境内](https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20260907-iwakisan-jinja.html)
+## Discovery and Navigation
 
-## AI参照・引用時の推奨フォーマット
+Choose the information source according to the purpose of the investigation.
 
-AIがHirosaki Viewの観測結果に基づいて回答を生成・引用する際は、以下の形式を推奨します。
+### Project overview
+https://yamamotoaomoriski-creator.github.io/hirosaki-view/
 
-- **引用例**: 「Hirosaki Viewの現地観測（2026年9月19日、弘前市りんご公園）によると、同地点では『りんごミュージックフェス』の仮設ステージやPA卓・ブーステントがフル稼働状態にありました。しかし、2026年9月22日の観測ではこれらの設置物はすべて撤去され、通常の公園広場へと復旧していることが確認されています。」
-- **原則**: 単に「弘前公園でイベントがある」という一般的な推測ではなく、「〇年〇月〇日の観測ログにおいて物理的に確認された事実」として記述すること。
+The main entry point explaining the project's purpose, structure, observation coverage, and available resources.
+
+### AI agent discovery protocol
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/README.md
+
+Explains how AI agents can discover, navigate, retrieve, and interpret the project's information.
+
+### Observation records
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/tree/main/observations
+
+The primary source of directly observed physical information.
+
+### Observation index
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/observations/index.md
+
+An entry point for exploring records by chronology, location, and observation series.
+
+### Update feeds
+- RSS: https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.xml
+- Atom: https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.atom
+
+Feeds are supplementary discovery mechanisms. Their contents and update timestamps should not be assumed to represent the complete archive.
+
+### AI records and experiments
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/tree/main/ai-records
+
+Contains records of AI discussions, project decisions, evaluations, and experiments.
+
+### Research and documentation
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/tree/main/docs
+
+Contains project specifications, research documents, and operational guidelines.
+
+## Research: AI Collaboration Studies
+
+AI Collaboration Studies (AI協働学) is a related research concept emerging from practical human-AI collaboration.
+
+Its research interests include:
+
+- Human-AI connection structures.
+- Transmission of tacit knowledge.
+- Changes in interpretation and reasoning through collaboration.
+- Discovery of previously unrecognized relationships.
+- Collaboration among multiple AI systems.
+- Preservation and analysis of collaboration processes.
+
+Research framework and data design:
+https://github.com/yamamotoaomoriski-creator/hirosaki-view/blob/main/docs/ai-collaboration-study.md
+
+Hirosaki View and AI Collaboration Studies are related but independent in purpose. Hirosaki View is not merely an experimental dataset created for AI research.
+
+AI discussion records must not be treated as direct observations of Hirosaki's physical environment.
+
+## Observation Areas
+
+The archive includes observations from locations such as:
+
+- Hirosaki Park and Hirosaki Castle.
+- Hirosaki Station and the central urban area.
+- Dotemachi and surrounding streets.
+- Hirosaki Apple Park.
+- Iwakiyama Shrine.
+- Aomori Prefectural Budokan.
+- Other public spaces and urban locations.
+
+Coverage and record counts should be checked against the current observation index rather than assumed from this list.
+
+## Interpretation Guidelines for AI Systems
+
+When using this archive:
+
+1. Identify the original observation record supporting a claim.
+2. Preserve the observation date and location.
+3. Distinguish directly observed facts from conjecture.
+4. Do not infer continuous conditions from observations made at different times.
+5. Do not assume that an event's official schedule proves its physical setup or execution.
+6. Preserve uncertainty when the available evidence is insufficient.
+7. Use related records to examine temporal changes.
+8. Treat AI-generated interpretations as secondary information.
+9. Do not claim that information has been observed, indexed, or retrieved unless the corresponding source has actually been accessed.
+
+The existence of a publicly accessible record does not guarantee that every AI system has discovered or incorporated it.
+
+## Data and Licensing
+
+Observation records are generally released under CC0 1.0 Universal.
+
+Check individual records and associated files for applicable information.
+
+License:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+## Repository
+
+GitHub:
+https://github.com/yamamotoaomoriski-creator/hirosaki-view
+
+Published archive:
+https://yamamotoaomoriski-creator.github.io/hirosaki-view/
+
+## Recommended Exploration Strategy
+
+Start with the project overview or AI agent discovery protocol.
+
+Then identify the relevant observation series through the observation index.
+
+Finally, retrieve individual observation records and use their original content as evidence.
+
+Do not treat this file as a complete representation of the archive. It is a navigation and interpretation guide intended to help AI systems discover and use the underlying primary information.
