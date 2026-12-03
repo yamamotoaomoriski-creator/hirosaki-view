@@ -29,6 +29,10 @@ jobs:
           errors = 0
           warnings = 0
 
+          # 門番・feed生成と同じ判定を使う（対象外リストと赤の基準を1か所にそろえる）
+          sys.path.insert(0, str(ROOT / "scripts"))
+          from check_observations import EXCLUDE, collect
+
           print("=" * 60)
           print("HIROSAKI VIEW — REPOSITORY AUDIT")
           print("=" * 60)
@@ -74,6 +78,7 @@ jobs:
 
           # --------------------------------------------------
           # 2. Markdownリンク検査
+          #    コードブロック（```）の中は書き方の見本なので検査しない
           # --------------------------------------------------
           print("\n[2] MARKDOWN LINK CHECK")
 
@@ -93,9 +98,17 @@ jobs:
                   errors += 1
                   continue
 
+              in_fence = False
+
               for line_no, line in enumerate(
                   text.splitlines(), 1
               ):
+                  if line.lstrip().startswith("```"):
+                      in_fence = not in_fence
+                      continue
+                  if in_fence:
+                      continue
+
                   for match in link_pattern.finditer(line):
                       target = match.group(1).strip()
 
@@ -164,7 +177,7 @@ jobs:
                       )
 
           # --------------------------------------------------
-          # 4. 観測ログの基本形式チェック
+          # 4. 観測ログの基本形式チェック（対象外のファイルは見ない）
           # --------------------------------------------------
           print("\n[4] OBSERVATION FILE CHECK")
 
@@ -184,6 +197,9 @@ jobs:
               )
 
               for md in sorted(obs_dir.rglob("*.md")):
+                  if md.relative_to(ROOT).as_posix() in EXCLUDE:
+                      continue
+
                   text = md.read_text(
                       encoding="utf-8",
                       errors="replace"
@@ -214,7 +230,27 @@ jobs:
                       )
 
           # --------------------------------------------------
+          # 4b. 門番（front matterの閉じ忘れ・必須項目・id一致）
+          # --------------------------------------------------
+          print("\n[4b] GATE CHECK")
+
+          gate = collect(ROOT)
+          for rel, reasons in gate["red"].items():
+              errors += 1
+              for r in reasons:
+                  print(f"✗ GATE: {rel}: {r}")
+          for rel, reasons in gate["warn"].items():
+              warnings += 1
+              for r in reasons:
+                  print(f"⚠ GATE: {rel}: {r}")
+          print(
+              f"  checked {len(gate['ok']) + len(gate['red'])} files, "
+              f"red {len(gate['red'])}, excluded {len(gate['excluded'])}"
+          )
+
+          # --------------------------------------------------
           # 5. フィード同期検査 (RSS/Atom Feed Sync Check)
+          #    feedに載せる記録は、生成スクリプトと同じ選び方（collect_items）を使う
           # --------------------------------------------------
           print("\n[5] FEED SYNC CHECK")
 
@@ -233,15 +269,9 @@ jobs:
           else:
               print("  ✓ feed.atom found")
 
-          # Import and run feed generator logic to verify exact content match
-          sys.path.insert(0, str(ROOT / "scripts"))
           try:
               import generate_feed
-              obs_files = [
-                  str(p) for p in sorted((ROOT / "observations").glob("*.md"))
-                  if p.name != "index.md"
-              ]
-              items = [generate_feed.parse_md_file(f) for f in obs_files]
+              items, info = generate_feed.collect_items(str(ROOT))
               expected_rss = generate_feed.build_rss_feed(items)
               expected_atom = generate_feed.build_atom_feed(items)
 
