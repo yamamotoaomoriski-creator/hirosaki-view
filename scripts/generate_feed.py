@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
 """
 Feed generator script for Hirosaki View.
-Reads all observation files from observations/*.md (excluding index.md)
-and builds RSS 2.0 (feed.xml) and Atom 1.0 (feed.atom) feeds containing
-full observation text, front matter metadata, public HTML page links,
-and Raw Markdown links (Source of Truth).
+Reads observation files from observations/ that pass the gate
+(scripts/check_observations.py) and builds RSS 2.0 (feed.xml) and
+Atom 1.0 (feed.atom) feeds containing full observation text, front matter
+metadata, public HTML page links, and Raw Markdown links (Source of Truth).
+
+門番で赤のファイル（閉じ忘れ等）と、対象外（index・テスト用・Jules運用記録）は
+feedに載せない。原本は書き換えない。除外したファイルと理由は標準出力と
+GitHub Actionsの注釈（::warning）に残す。
 """
 
 import os
 import glob
 import re
 import html
+import sys
 from datetime import datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_observations import collect
 
 BASE_URL = "https://yamamotoaomoriski-creator.github.io/hirosaki-view"
 RAW_BASE_URL = "https://raw.githubusercontent.com/yamamotoaomoriski-creator/hirosaki-view/main"
@@ -170,12 +178,31 @@ def build_atom_feed(items):
 </feed>
 """
 
+def collect_items(repo_root):
+    """feedに載せるitemsと、除外の内訳を返す。生成・監査で共通に使う。
+    戻り値: (items, info)  info = dict(red=..., excluded=..., subdir=[...])"""
+    res = collect(repo_root)
+    obs_dir = os.path.join(repo_root, 'observations')
+    items, subdir = [], []
+    for p in res['ok']:
+        # feedのURL（observations/<slug>.html）は直下のファイル前提。サブフォルダは載せない
+        if os.path.dirname(os.path.abspath(str(p))) != os.path.abspath(obs_dir):
+            subdir.append(p.as_posix())
+            continue
+        items.append(parse_md_file(str(p)))
+    return items, {'red': res['red'], 'excluded': res['excluded'], 'subdir': subdir}
+
 def generate_feeds():
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    obs_dir = os.path.join(repo_root, 'observations')
-    obs_files = [f for f in sorted(glob.glob(os.path.join(obs_dir, '*.md'))) if not f.endswith('index.md')]
+    items, info = collect_items(repo_root)
 
-    items = [parse_md_file(f) for f in obs_files]
+    for rel, reasons in info['red'].items():
+        for r in reasons:
+            print(f"::warning file={rel}::feedから除外（門番で赤）: {r}")
+    for rel in info['excluded']:
+        print(f"除外（対象外）: {rel}")
+    for rel in info['subdir']:
+        print(f"::warning file={rel}::サブフォルダのためfeedに未対応（載せていません）")
 
     rss_xml = build_rss_feed(items)
     rss_path = os.path.join(repo_root, 'feed.xml')
@@ -187,7 +214,8 @@ def generate_feeds():
     with open(atom_path, 'w', encoding='utf-8') as f:
         f.write(atom_xml)
 
-    print(f"Successfully generated {rss_path} and {atom_path} from {len(items)} observations.")
+    print(f"Successfully generated {rss_path} and {atom_path} from {len(items)} observations "
+          f"(red: {len(info['red'])}, excluded: {len(info['excluded'])}).")
 
 if __name__ == '__main__':
     generate_feeds()
