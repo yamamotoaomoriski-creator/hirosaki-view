@@ -1,0 +1,123 @@
+name: check-observations-manual
+
+# 手動で押したときだけ動く。リポジトリは書き換えない（読むだけ）。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 門番スクリプトを一時フォルダに作る
+        run: |
+          mkdir -p "$RUNNER_TEMP/gate"
+          cat > "$RUNNER_TEMP/gate/frontmatter.py" <<'PYEOF'
+          import re
+
+          _FM_LINE = re.compile(r'^(?:[A-Za-z_][\w-]*:.*|\s+.*|-\s.*|\s*)$')
+
+          def split_front_matter(text):
+              """(front matter行, 本文, 状態) 状態は ok / none / unclosed"""
+              lines = text.lstrip("\ufeff").splitlines()
+              if not lines or lines[0].strip() != "---":
+                  return None, text, "none"
+              for i in range(1, len(lines)):
+                  if lines[i].strip() == "---":
+                      return lines[1:i], "\n".join(lines[i+1:]), "ok"
+                  if not _FM_LINE.match(lines[i]):
+                      return None, text, "unclosed"
+              return None, text, "unclosed"
+          PYEOF
+          cat > "$RUNNER_TEMP/gate/check_observations.py" <<'PYEOF'
+          #!/usr/bin/env python3
+          import sys
+          from pathlib import Path
+          from frontmatter import split_front_matter
+
+          REQUIRED = ["id", "date", "location", "title", "type", "observer", "direct_observation"]
+
+          EXCLUDE = {
+              "observations/index.md",
+              "observations/test-2026-11-15.md",
+              "observations/2026/test-observation.md",
+              "observations/2026-11-03-jules-operation-change.md",
+          }
+
+          def parse_keys(fm_lines):
+              keys = {}
+              for line in fm_lines:
+                  if not line or line[0] in " \t-":
+                      continue
+                  if ":" not in line:
+                      continue
+                  k, v = line.split(":", 1)
+                  keys[k.strip()] = v.strip().strip('"').strip("'").strip()
+              return keys
+
+          def first_heading(body):
+              for line in body.splitlines():
+                  s = line.strip()
+                  if s:
+                      return s if s.startswith("#") else None
+              return None
+
+          def check(path):
+              errors, warnings = [], []
+              text = Path(path).read_text(encoding="utf-8")
+              fm, body, state = split_front_matter(text)
+              if state == "none":
+                  errors.append("front matterが先頭にない（1行目が---でない）")
+                  return errors, warnings
+              if state == "unclosed":
+                  errors.append("front matterの閉じの---がない")
+                  return errors, warnings
+              keys = parse_keys(fm)
+              for k in REQUIRED:
+                  if k not in keys:
+                      errors.append(f"必須項目 {k} がない")
+                  elif keys[k] == "":
+                      errors.append(f"必須項目 {k} の値が空")
+              stem = Path(path).stem
+              if keys.get("id") and keys["id"] != f"hv-{stem}":
+                  warnings.append(f"id が hv-{stem} と一致しない")
+              h = first_heading(body)
+              if h is None:
+                  warnings.append("本文の最初の見出しに # がない")
+              elif h.startswith("##"):
+                  warnings.append("本文が ## から始まる（# タイトルなし）")
+              return errors, warnings
+
+          def targets(args):
+              if args:
+                  return [Path(a) for a in args]
+              return sorted(p for p in Path("observations").rglob("*.md")
+                            if p.as_posix() not in EXCLUDE)
+
+          def main(argv):
+              red = 0
+              n = 0
+              for p in targets(argv):
+                  if p.as_posix() in EXCLUDE:
+                      continue
+                  n += 1
+                  errs, warns = check(p)
+                  for e in errs:
+                      print(f"ERROR   {p}: {e}")
+                  for w in warns:
+                      print(f"WARNING {p}: {w}")
+                  red += bool(errs)
+              print(f"-- 検査 {n} 本 / 赤 {red} 件")
+              return 1 if red else 0
+
+          if __name__ == "__main__":
+              sys.exit(main(sys.argv[1:]))
+          PYEOF
+
+      - name: 門番を実ファイルに通す
+        run: |
+          python "$RUNNER_TEMP/gate/check_observations.py" || true
