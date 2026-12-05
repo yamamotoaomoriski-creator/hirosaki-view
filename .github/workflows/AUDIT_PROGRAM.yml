@@ -1,9 +1,6 @@
 name: Hirosaki View Repository Audit
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
