@@ -20,17 +20,9 @@ jobs:
         run: |
           ls -l scripts/frontmatter.py scripts/check_observations.py
 
-      - name: 2. List inspection targets
+      - name: 2. Show gatekeeper source
         run: |
-          python -c "
-          import sys
-          sys.path.insert(0, 'scripts')
-          import check_observations as c
-          t = c.targets([])
-          print('targets:', len(t))
-          for p in t:
-              print(p)
-          "
+          cat scripts/check_observations.py
 
       - name: 3. Run gatekeeper
         run: |
