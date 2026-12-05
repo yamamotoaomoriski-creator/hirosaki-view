@@ -39,3 +39,7 @@ jobs:
       - name: 6. Show manual check workflow
         if: always()
         run: cat .github/workflows/check-observations-manual.yml
+
+      - name: 7. Show auto-register workflow
+        if: always()
+        run: cat .github/workflows/auto-register-observation.yml
