@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   feed:
@@ -33,3 +34,8 @@ jobs:
           git add feed.xml feed.atom
           git commit -m "Regenerate feed from observations"
           git push
+
+      - name: Run audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run AUDIT_PROGRAM.yml
