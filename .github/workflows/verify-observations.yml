@@ -27,3 +27,15 @@ jobs:
       - name: 3. Run gatekeeper
         run: |
           python scripts/check_observations.py
+
+      - name: 4. Show feed generator
+        if: always()
+        run: cat scripts/generate_feed.py
+
+      - name: 5. Show audit workflow
+        if: always()
+        run: cat .github/workflows/AUDIT_PROGRAM.yml
+
+      - name: 6. Show manual check workflow
+        if: always()
+        run: cat .github/workflows/check-observations-manual.yml
