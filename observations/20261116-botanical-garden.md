@@ -11,7 +11,7 @@ direct_observation: true
 period: 2026-11-16T15:21:00+09:00 - 2026-11-16T15:32:00+09:00
 status: consolidated
 prev_observation: 20261015-botanical-garden.md
-
+---
 弘前城植物園内 現地観測記録（2026-11-16）
 
 観測概要
