@@ -8,7 +8,7 @@ type: route
 observer: Hirosaki-View
 direct_observation: true
 period: 2026-11-14T20:02:00+09:00 - 2026-11-14T20:27:00+09:00
-
+---
 弘前公園 夜間景観・施設状態ルート観測記録（2026-11-14）
 
 観測概要
