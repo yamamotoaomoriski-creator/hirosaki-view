@@ -10,53 +10,110 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      issues: read
+      issues: write
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Set up Git User
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.io"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-      - name: Create and Push Markdown File from Issue
+      - name: Guard, write, check, commit
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
-          python3 -c '
+          python3 - <<'PYEOF'
           import os
           import re
+          import subprocess
+          import sys
+          from pathlib import Path
 
-          title = os.environ.get("ISSUE_TITLE", "").strip()
-          body = os.environ.get("ISSUE_BODY", "")
+          MSG = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "register_message.txt"
+          title = (os.environ.get("ISSUE_TITLE") or "").strip()
+          body = os.environ.get("ISSUE_BODY") or ""
+          number = os.environ.get("ISSUE_NUMBER", "")
 
-          # タイトルをそのままファイルパスとして使用（例: observations/xxx.md）
-          # 万が一パスカルケースや余計なスラッシュがあれば調整
-          file_path = title
-          if not file_path.endswith(".md"):
-              file_path += ".md"
+          def finish(message):
+              MSG.write_text(message, encoding="utf-8")
+              print(message)
+              sys.exit(0)
 
-          # ディレクトリが存在するか確認し、なければ作成
-          dir_name = os.path.dirname(file_path)
-          if dir_name:
-              os.makedirs(dir_name, exist_ok=True)
+          def run(cmd):
+              return subprocess.run(cmd, capture_output=True, text=True)
 
-          # 本文をファイルに書き込む
-          with open(file_path, "w", encoding="utf-8") as f:
-              f.write(body)
+          # 1. 置き場所の検査（observations/ 直下の .md だけ）
+          file_path = title if title.endswith(".md") else title + ".md"
+          if not re.fullmatch(r"observations/[A-Za-z0-9][A-Za-z0-9._-]*\.md", file_path):
+              finish(
+                  "登録しませんでした。Issueのタイトルが、置き場所の形になっていません。\n\n"
+                  "タイトルは `observations/20261205-xxx.md` の形にしてください。\n"
+                  "`observations/` の直下だけに置けます（`../` や別フォルダは受け付けません）。\n\n"
+                  "直したら、`register-md` ラベルを一度外して、付け直してください。"
+              )
 
-          print(f"Successfully created: {file_path}")
-          '
+          # 2. 本文が空でないか
+          if not body.strip():
+              finish("登録しませんでした。Issueの本文が空です。")
 
-          # Gitで変更をステージしてコミット＆プッシュ
-          git add .
-          git status
-          if git diff --staged --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "Auto-register observation from Issue #${{ github.event.issue.number }}"
-            git push
+          # 3. 上書きの禁止
+          if Path(file_path).exists():
+              finish(
+                  f"登録しませんでした。`{file_path}` は既にあります。\n\n"
+                  "既存の記録は、この入口では上書きしません。\n"
+                  "別のファイル名にするか、修正は人間が確認して別の手順で行ってください。"
+              )
+
+          # 4. 書き出し（まだコミットしない）
+          Path(file_path).write_text(body, encoding="utf-8")
+
+          # 5. 門番を通す
+          gate = run([sys.executable, "scripts/check_observations.py", file_path])
+          gate_text = (gate.stdout + gate.stderr).strip()
+          if gate.returncode != 0:
+              Path(file_path).unlink()
+              finish(
+                  "登録しませんでした。門番が赤を出しました。\n\n"
+                  f"```\n{gate_text}\n```\n\n"
+                  "Issueの本文を直して、`register-md` ラベルを一度外して、付け直してください。"
+              )
+
+          # 6. そのファイルだけをコミットして push
+          for cmd in (
+              ["git", "add", "--", file_path],
+              ["git", "commit", "-m", f"Auto-register observation from Issue #{number}"],
+              ["git", "push"],
+          ):
+              r = run(cmd)
+              if r.returncode != 0:
+                  finish(
+                      f"登録に失敗しました（`{' '.join(cmd[:2])}` で止まりました）。\n\n"
+                      f"```\n{(r.stdout + r.stderr).strip()}\n```"
+                  )
+
+          finish(
+              f"登録しました: `{file_path}`\n\n"
+              "門番の結果（警告があれば、赤ではありませんが確認してください）:\n\n"
+              f"```\n{gate_text}\n```"
+          )
+          PYEOF
+
+      - name: Reply to Issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MSG="${RUNNER_TEMP}/register_message.txt"
+          if [ -f "$MSG" ]; then
+            gh issue comment "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --body-file "$MSG"
           fi
