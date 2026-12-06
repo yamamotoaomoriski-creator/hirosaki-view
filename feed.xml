@@ -6,27 +6,7 @@
     <atom:link href="https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.xml" rel="self" type="application/rss+xml" />
     <description>青森県弘前市の物理的現実（都市景観・建築・イベント仮設・工事）を現地で直接観測した一次情報ログのRSSフィード。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 06 Dec 2026 14:27:32 +0900</lastBuildDate>
-    <item>
-      <title>試験用の記録</title>
-      <link>https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/test-20261205b.html</link>
-      <guid isPermaLink="true">https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/test-20261205b.html</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0900</pubDate>
-      <description>=== Front Matter Metadata ===
-観測ID: hv-test-20261205b
-観測日時: 2026-12-05
-場所: test
-観測種別: route
-観測者: test
-Web公開ページ: https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/test-20261205b.html
-Source of Truth (Raw MD): https://raw.githubusercontent.com/yamamotoaomoriski-creator/hirosaki-view/main/observations/test-20261205b.md
-
-=== Observation Content ===
-# 試験用の記録
-
-これは入口の動作確認です。あとで消します。</description>
-      <source url="https://raw.githubusercontent.com/yamamotoaomoriski-creator/hirosaki-view/main/observations/test-20261205b.md">Source Markdown (Source of Truth)</source>
-    </item>
+    <lastBuildDate>Sun, 06 Dec 2026 14:33:59 +0900</lastBuildDate>
     <item>
       <title>弘前城植物園内 現地観測記録（2026-11-16）</title>
       <link>https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20261116-botanical-garden.html</link>

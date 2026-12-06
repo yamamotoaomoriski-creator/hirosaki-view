@@ -5,27 +5,7 @@
   <link rel="self" href="https://yamamotoaomoriski-creator.github.io/hirosaki-view/feed.atom" />
   <link rel="alternate" href="https://yamamotoaomoriski-creator.github.io/hirosaki-view/" />
   <id>https://yamamotoaomoriski-creator.github.io/hirosaki-view/</id>
-  <updated>2026-12-06T14:27:32+09:00</updated>
-  <entry>
-    <title>試験用の記録</title>
-    <link rel="alternate" type="text/html" href="https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/test-20261205b.html" />
-    <link rel="via" type="text/markdown" href="https://raw.githubusercontent.com/yamamotoaomoriski-creator/hirosaki-view/main/observations/test-20261205b.md" title="Source Markdown (Source of Truth)" />
-    <id>https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/test-20261205b.html</id>
-    <updated>2026-12-05T00:00:00+09:00</updated>
-    <content type="text">=== Front Matter Metadata ===
-観測ID: hv-test-20261205b
-観測日時: 2026-12-05
-場所: test
-観測種別: route
-観測者: test
-Web公開ページ: https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/test-20261205b.html
-Source of Truth (Raw MD): https://raw.githubusercontent.com/yamamotoaomoriski-creator/hirosaki-view/main/observations/test-20261205b.md
-
-=== Observation Content ===
-# 試験用の記録
-
-これは入口の動作確認です。あとで消します。</content>
-  </entry>
+  <updated>2026-12-06T14:33:59+09:00</updated>
   <entry>
     <title>弘前城植物園内 現地観測記録（2026-11-16）</title>
     <link rel="alternate" type="text/html" href="https://yamamotoaomoriski-creator.github.io/hirosaki-view/observations/20261116-botanical-garden.html" />
