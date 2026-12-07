@@ -25,7 +25,7 @@ description: "Hirosaki Viewに新しい観測データを既存構造へ適合�
 2. **ChatGPT**: 既存リポジトリの実データ、規則（`docs/editing-guidelines.md` 等）、関連記録と照合して添削・補正する。
 3. **人間確認と登録**: 人間が内容を確認し、GitHub Register（入力支援・登録ツール）等を通じて登録する。
 
-※過去に存在したGitHub ActionsによるIssue本文からの自動登録（`auto-register-observation.yml`）や、特定AIエージェント（Jules等）による自動PR作成への永続依存は廃止・終了しており、現在は人間主導による確認・登録を基本運用としています。
+※GitHub ActionsによるIssue本文からの自動登録（`auto-register-observation.yml`）は、2026-11-07に一度廃止されたが、2026-11-15に再作成され、現在は稼働している。登録前に門番（`scripts/check_observations.py`）による検査を行い、不適合の場合は登録しない。特定AIエージェント（Jules）による自動PR作成への依存は終了している。経緯は `docs/steward-history.md` を参照。
 
 ### 2-2. 将来のAI受け入れ構想（未実装）
 将来構想として、上記の添削・適合・PR作成プロセスをさらに統合・自動補助する仕組みを検討しています。
