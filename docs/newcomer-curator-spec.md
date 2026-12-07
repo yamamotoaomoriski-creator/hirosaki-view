@@ -44,7 +44,7 @@ description: "Hirosaki Viewに新しい観測データを既存構造へ適合�
 
 `.github/workflows/AUDIT_PROGRAM.yml`
 
-mainへのPush時または手動実行により、以下の項目を検査する。
+手動実行、または登録後の自動呼び出しにより、以下の項目を検査する。
 
 - パスに含まれる不審な文字やUnicode文字
 - Markdown内のローカルリンク
