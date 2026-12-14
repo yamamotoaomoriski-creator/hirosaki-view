@@ -1,0 +1,31 @@
+
+name: Manual Index Preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-index-preview:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate index preview
+        run: python scripts/generate_index.py --overwrite
+
+      - name: Upload index preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: index-preview
+          path: tmp/index-preview.md
+          if-no-files-found: error
