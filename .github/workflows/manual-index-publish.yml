@@ -1,0 +1,51 @@
+name: Manual Index Publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manual-index-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Archive legacy index (once)
+        run: |
+          ARCHIVE=docs/archive/observations-index-legacy-20261215.txt
+          if [ -f "$ARCHIVE" ]; then
+            echo "archive already exists: skip"
+          elif grep -q "scripts/generate_index.py" observations/index.md; then
+            echo "index is already generated: skip"
+          else
+            mkdir -p docs/archive
+            cp observations/index.md "$ARCHIVE"
+            echo "archived: $(git hash-object observations/index.md)"
+          fi
+
+      - name: Generate production index
+        run: python scripts/generate_index.py --output observations/index.md --overwrite --allow-production-index
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add observations/index.md docs
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: observations/index.md を生成版に切り替え（旧版は docs/archive に退避）"
+            git push
+          fi
