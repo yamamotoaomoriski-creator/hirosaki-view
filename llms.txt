@@ -135,7 +135,7 @@ The archive includes observations from locations such as:
 - Aomori Prefectural Budokan.
 - Other public spaces and urban locations.
 
-The observation index currently lists records covering 2026-08-14 through 2026-11-06. This describes the date range of the records currently listed in that index, not a guarantee that no other observations exist.
+For the current observation count and coverage period, refer to the "観測記録数" line near the beginning of `observations/index.md`. That line describes the records currently listed in the index, not a guarantee that no other observations exist.
 
 Check the current observation index for the actual published coverage and available records.
 
