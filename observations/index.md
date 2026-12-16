@@ -38,8 +38,8 @@ description: "弘前市の現地直接観測データ（observations/）の時�
 ### 弘前公園 空間観測シリーズ（`hirosaki-park-2026`）
 弘前城・弘前公園内における、イベント仮設物・曳戻し事業・天守改修・石垣普請等に伴う空間構造と管理システムの変容の追跡。
 
-- **2026-08-22** (固定点): [弘前公園 観測記録 (2026-08-22 後半 - 曳戻しイベント編)](20260822-hirosaki-park-event.md)
 - **2026-08-22** (固定点): [弘前公園 観測記録 (2026-08-22 前半)](20260822-hirosaki-park.md)
+- **2026-08-22** (固定点): [弘前公園 観測記録 (2026-08-22 後半 - 曳戻しイベント編)](20260822-hirosaki-park-event.md)
 - **2026-08-30** (固定点): [弘前公園フィールドワーク観測録（2026-08-30）](20260830-hirosaki-park.md)
 - **2026-10-15** (固定点): [弘前城植物園内 現地観測記録（2026-10-15）](20261015-botanical-garden.md)
 - **2026-10-15** (固定点): [弘前公園内 現地観測記録（2026-10-15）](20261015-hirosaki-park.md)
@@ -96,8 +96,8 @@ front matter に series がない記録です（series は補完していませ�
 | 2026-08-14 | `hv-20260814-apple-mirror` | 弘前市内（バス停付近）・リンゴ型カーブミラー 現地観測（2026-08-14） | 弘前市内（バス停付近） (`apple-mirror`) | 固定点 (`fixed-point`) | [20260814-apple-mirror.md](20260814-apple-mirror.md) |
 | 2026-08-16 | `hv-20260816-apple-park` | 弘前市りんご公園 観測ログ一括ビルド（2026-08-16） | 弘前市りんご公園 (`apple-park`) | 固定点 (`fixed-point`) | [20260816-apple-park.md](20260816-apple-park.md) |
 | 2026-08-19 | `hv-20260819-station-kajimachi` | 弘前都市構造物理的観測ログ（弘前駅前〜鍛冶町エリア：2026-08-19） | 弘前駅〜鍛冶町 (`station-kajimachi`) | ルート (`route`) | [20260819-station-kajimachi.md](20260819-station-kajimachi.md) |
-| 2026-08-22 | `hv-20260822-hirosaki-park-event` | 弘前公園 観測記録 (2026-08-22 後半 - 曳戻しイベント編) | 弘前公園 (`hirosaki-park`) | 固定点 (`fixed-point`) | [20260822-hirosaki-park-event.md](20260822-hirosaki-park-event.md) |
 | 2026-08-22 | `hv-20260822-hirosaki-park` | 弘前公園 観測記録 (2026-08-22 前半) | 弘前公園 (`hirosaki-park`) | 固定点 (`fixed-point`) | [20260822-hirosaki-park.md](20260822-hirosaki-park.md) |
+| 2026-08-22 | `hv-20260822-hirosaki-park-event` | 弘前公園 観測記録 (2026-08-22 後半 - 曳戻しイベント編) | 弘前公園 (`hirosaki-park`) | 固定点 (`fixed-point`) | [20260822-hirosaki-park-event.md](20260822-hirosaki-park-event.md) |
 | 2026-08-29 | `hv-20260829-apple-park` | 観測サマリー：りんご公園西部エリア（2026-08-29） | 弘前市りんご公園 (`apple-park`) | 固定点 (`fixed-point`) | [20260829-apple-park.md](20260829-apple-park.md) |
 | 2026-08-30 | `hv-20260830-hirosaki-park` | 弘前公園フィールドワーク観測録（2026-08-30） | 弘前公園 (`hirosaki-park`) | 固定点 (`fixed-point`) | [20260830-hirosaki-park.md](20260830-hirosaki-park.md) |
 | 2026-08-30 | `hv-20260830-station-to-hirosaki-park` | 弘前フィールドワーク観測録：弘前駅〜弘前公園（別ルート：2026-08-30） | 弘前駅〜弘前公園 (`station-to-hirosaki-park`) | ルート (`route`) | [20260830-station-to-hirosaki-park.md](20260830-station-to-hirosaki-park.md) |
@@ -123,8 +123,8 @@ front matter に series がない記録です（series は補完していませ�
 ## 3. 地点（エリア）別インデックス
 
 * **弘前公園エリア** (`hirosaki-park`, `hirosaki-park-otemon`, `hirosaki-castle-botanical-garden-inside`):
-  * [2026-08-22: 弘前公園 観測記録 (2026-08-22 後半 - 曳戻しイベント編)](20260822-hirosaki-park-event.md)
   * [2026-08-22: 弘前公園 観測記録 (2026-08-22 前半)](20260822-hirosaki-park.md)
+  * [2026-08-22: 弘前公園 観測記録 (2026-08-22 後半 - 曳戻しイベント編)](20260822-hirosaki-park-event.md)
   * [2026-08-30: 弘前公園フィールドワーク観測録（2026-08-30）](20260830-hirosaki-park.md)
   * [2026-09-04: 弘前公園・観測ログ総括（2026.09.04）](20260904-shirofes-setup.md)
   * [2026-09-07: 弘前公園・観測ログ総括 (2026.09.07)](20260907-shirofes-teardown.md)
