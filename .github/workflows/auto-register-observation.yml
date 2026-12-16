@@ -119,6 +119,38 @@ jobs:
             gh issue comment "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --body-file "$MSG"
           fi
 
+      - name: Regenerate index after registration
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MSG="${RUNNER_TEMP}/register_message.txt"
+          if [ -f "$MSG" ] && grep -q '^登録しました' "$MSG"; then
+            if python3 scripts/generate_index.py --output observations/index.md --overwrite --allow-production-index; then
+              git add observations/index.md
+              if git diff --cached --quiet; then
+                echo "index: no changes"
+              else
+                git commit -m "chore: observations/index.md を自動更新（Issue #${{ github.event.issue.number }} の登録後）"
+                pushed=0
+                for i in 1 2 3; do
+                  if git pull --rebase origin main && git push; then
+                    pushed=1
+                    break
+                  fi
+                  sleep 5
+                done
+                if [ "$pushed" != "1" ]; then
+                  echo "index の push に失敗しました"
+                  exit 1
+                fi
+              fi
+            else
+              gh issue comment "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --body "観測記録の登録はできましたが、indexの自動更新が止まりました。Actionsの「Auto Register Observation」の実行結果に理由が出ています。新しい場所やシリーズの名前が、scripts/index-mapping.json に無い場合が多いです。"
+              exit 1
+            fi
+          fi
+
       - name: Regenerate feed after registration
         if: always()
         env:
