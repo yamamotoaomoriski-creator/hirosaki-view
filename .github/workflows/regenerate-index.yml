@@ -1,0 +1,56 @@
+name: Regenerate Index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "observations/*.md"
+      - "!observations/index.md"
+      - "scripts/generate_index.py"
+      - "scripts/index-mapping.json"
+      - "scripts/generate_feed.py"
+      - "scripts/check_observations.py"
+      - "scripts/frontmatter.py"
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regenerate-index
+  cancel-in-progress: false
+
+jobs:
+  regenerate-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate production index
+        run: python scripts/generate_index.py --output observations/index.md --overwrite --allow-production-index
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add observations/index.md
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "chore: observations/index.md を自動更新"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
