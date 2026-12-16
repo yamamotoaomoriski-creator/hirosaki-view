@@ -62,6 +62,18 @@ def check_output_path(out, repo_root, allow_prod):
     return None
 
 
+def write_summary(lines):
+    """GitHub Actions の実行結果ページに表示する要約を書く（Actions 以外では何もしない）。"""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    try:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+    except OSError:
+        pass
+
+
 def label_of(mapping, kind, slug, report):
     labels = mapping.get(kind, {})
     if slug in labels:
@@ -111,7 +123,7 @@ def build_records(items, report):
             "title": it["title"],
             "filename": fname,
         })
-    records.sort(key=lambda r: (r["date"], r["filename"]))
+    records.sort(key=lambda r: (r["date"], r["id"]))
     return records
 
 
@@ -159,7 +171,7 @@ def render_series_section(records, mapping, report):
     if spots:
         sp = mapping["spots"]
         lines += [f"### {sp['label']}", sp["description"], ""]
-        lines += [entry(r) for r in sorted(spots, key=lambda r: (r["date"], r["filename"]))]
+        lines += [entry(r) for r in sorted(spots, key=lambda r: (r["date"], r["id"]))]
         lines += ["", "---", ""]
     return lines
 
@@ -308,6 +320,8 @@ def main():
     if report.errors:
         for e in report.errors:
             print(f"::error::{e}")
+        write_summary(["## index 生成: 中止", ""] + [f"- ❌ {e}" for e in report.errors]
+                      + [f"- ⚠️ {w}" for w in report.warnings] + ["", "何も書き込んでいません。"])
         print(f"生成を中止しました（エラー {len(report.errors)} 件）。何も書き込んでいません。")
         return 1
 
@@ -325,10 +339,10 @@ def main():
         except OSError:
             pass
         raise
-    print(
-        f"生成しました: {out}（採用 {len(records)} 件 / 門番赤 {len(info['red'])} 件 / "
-        f"対象外 {len(info['excluded'])} 件 / サブフォルダ {len(info['subdir'])} 件）"
-    )
+    counts = (f"採用 {len(records)} 件 / 門番赤 {len(info['red'])} 件 / "
+              f"対象外 {len(info['excluded'])} 件 / サブフォルダ {len(info['subdir'])} 件")
+    print(f"生成しました: {out}（{counts}）")
+    write_summary(["## index 生成: 成功", "", f"- {counts}"] + [f"- ⚠️ {w}" for w in report.warnings])
     return 0
 
 
