@@ -35,7 +35,8 @@
     "station-to-otemon": "弘前駅〜追手門",
     "iwakisan-jinja": "岩木山神社",
     "aomoriken-budokan": "青森県武道館",
-    "apple-mirror": "弘前市内（バス停付近）"
+    "apple-mirror": "弘前市内（バス停付近）",
+    "hirosaki-station-to-otemongai": "弘前駅前〜弘前市立観光館"
   },
   "type_labels": {
     "fixed-point": "固定点",
@@ -45,7 +46,11 @@
     "event-teardown": "撤収",
     "event-time-series-summary": "時系列統合"
   },
-  "series": {
+    "series": {
+    "hirosaki-view-2026": {
+      "label": "Hirosaki View 2026 観測シリーズ",
+      "description": "2026年の弘前市内の現地直接観測記録。"
+    },
     "apple-music-fes": {
       "label": "りんごミュージックフェス関連設置物観測",
       "description": "同一地点（弘前市りんご公園「りんごの家」前グラウンド・遊具エリア）における、イベント前後の出現〜消失サイクルを連続的に記録した時系列定点観測。"
@@ -78,7 +83,7 @@
   "areas": [
     {"label": "弘前公園エリア", "locations": ["hirosaki-park", "hirosaki-park-otemon", "hirosaki-castle-botanical-garden-inside"]},
     {"label": "弘前市りんご公園エリア", "locations": ["apple-park"]},
-    {"label": "弘前駅〜中心市街地ルート", "locations": ["station-kajimachi", "station-to-hirosaki-park", "station-to-otemon"]},
+    {"label": "弘前駅〜中心市街地ルート", "locations": ["station-kajimachi", "station-to-hirosaki-park", "station-to-otemon", "hirosaki-station-to-otemongai"]},
     {"label": "岩木山神社", "locations": ["iwakisan-jinja"]},
     {"label": "青森県武道館", "locations": ["aomoriken-budokan"]},
     {"label": "市内その他", "locations": ["apple-mirror"]}
