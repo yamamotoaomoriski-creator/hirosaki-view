@@ -9,7 +9,7 @@ description: "弘前市の現地直接観測データ（observations/）の時�
 > **Source of Truth**: `observations/` ディレクトリ配下のMarkdown記録群は、現地直接観測による一次データのSource of Truth（唯一の真実のソース）です。
 > このファイルは `scripts/generate_index.py` が各記録の front matter から自動生成します。手で編集しないでください。
 
-観測記録数: 24 件 / 期間: 2026-08-14 〜 2026-11-16
+観測記録数: 27 件 / 期間: 2026-08-14 〜 2026-12-29
 
 ---
 
@@ -80,6 +80,15 @@ front matter に series がない記録です（series は補完していませ�
 
 ---
 
+### Hirosaki View 2026 観測シリーズ（`hirosaki-view-2026`）
+2026年の弘前市内の現地直接観測記録。
+
+- **2026-12-29** (ルート): [下乗橋〜本丸・北の郭・護国神社・西濠（桜のトンネル） 現地観測記録（2026-12-29）](20261229-hirosaki-park-gejobashi-to-sakura-tunnel.md)
+- **2026-12-29** (ルート): [弘前市役所前外堀〜下乗橋付近 現地観測記録（2026-12-29）](20261229-hirosaki-park-outer-moat-to-gejobashi.md)
+- **2026-12-29** (ルート): [弘前駅前〜弘前市立観光館 現地観測記録（2026-12-29）](20261229-hirosaki-station-to-tourist-center.md)
+
+---
+
 ### その他のスポット定点観測
 市内各地点の特異的・補完的な物理事実の記録。
 
@@ -117,6 +126,9 @@ front matter に series がない記録です（series は補完していませ�
 | 2026-11-06 | `hv-20261106-otemon-outer-area-summary` | 弘前城 菊と紅葉まつり 追手門〜植物園外郭エリア 総合観測記録 | 弘前公園 追手門〜植物園外郭 (`hirosaki-park-otemon`) | 固定点 (`fixed-point`) | [20261106-otemon-outer-area-summary.md](20261106-otemon-outer-area-summary.md) |
 | 2026-11-14 | `hv-20261114-hirosaki-park-night-observation` | 弘前公園 夜間景観・施設状態ルート観測記録（2026-11-14） | 弘前公園 (`hirosaki-park`) | ルート (`route`) | [20261114-hirosaki-park-night-observation.md](20261114-hirosaki-park-night-observation.md) |
 | 2026-11-16 | `hv-20261116-botanical-garden` | 弘前城植物園内 現地観測記録（2026-11-16） | 弘前公園 (`hirosaki-park`) | ルート (`route`) | [20261116-botanical-garden.md](20261116-botanical-garden.md) |
+| 2026-12-29 | `hv-20261229-hirosaki-park-gejobashi-to-sakura-tunnel` | 下乗橋〜本丸・北の郭・護国神社・西濠（桜のトンネル） 現地観測記録（2026-12-29） | 弘前公園 (`hirosaki-park`) | ルート (`route`) | [20261229-hirosaki-park-gejobashi-to-sakura-tunnel.md](20261229-hirosaki-park-gejobashi-to-sakura-tunnel.md) |
+| 2026-12-29 | `hv-20261229-hirosaki-park-outer-moat-to-gejobashi` | 弘前市役所前外堀〜下乗橋付近 現地観測記録（2026-12-29） | 弘前公園 (`hirosaki-park`) | ルート (`route`) | [20261229-hirosaki-park-outer-moat-to-gejobashi.md](20261229-hirosaki-park-outer-moat-to-gejobashi.md) |
+| 2026-12-29 | `hv-20261229-hirosaki-station-to-tourist-center` | 弘前駅前〜弘前市立観光館 現地観測記録（2026-12-29） | 弘前駅前〜弘前市立観光館 (`hirosaki-station-to-otemongai`) | ルート (`route`) | [20261229-hirosaki-station-to-tourist-center.md](20261229-hirosaki-station-to-tourist-center.md) |
 
 ---
 
@@ -134,6 +146,8 @@ front matter に series がない記録です（series は補完していませ�
   * [2026-11-06: 弘前城 菊と紅葉まつり 追手門〜植物園外郭エリア 総合観測記録](20261106-otemon-outer-area-summary.md)
   * [2026-11-14: 弘前公園 夜間景観・施設状態ルート観測記録（2026-11-14）](20261114-hirosaki-park-night-observation.md)
   * [2026-11-16: 弘前城植物園内 現地観測記録（2026-11-16）](20261116-botanical-garden.md)
+  * [2026-12-29: 下乗橋〜本丸・北の郭・護国神社・西濠（桜のトンネル） 現地観測記録（2026-12-29）](20261229-hirosaki-park-gejobashi-to-sakura-tunnel.md)
+  * [2026-12-29: 弘前市役所前外堀〜下乗橋付近 現地観測記録（2026-12-29）](20261229-hirosaki-park-outer-moat-to-gejobashi.md)
 * **弘前市りんご公園エリア** (`apple-park`):
   * [2026-08-16: 弘前市りんご公園 観測ログ一括ビルド（2026-08-16）](20260816-apple-park.md)
   * [2026-08-29: 観測サマリー：りんご公園西部エリア（2026-08-29）](20260829-apple-park.md)
@@ -142,10 +156,11 @@ front matter に series がない記録です（series は補完していませ�
   * [2026-09-19: 弘前市りんご公園・りんごミュージックフェス関連設置物観測（開催・利用状態：2026-09-19）](20260919-apple-music-fes-holding.md)
   * [2026-09-22: 弘前市りんご公園・りんごミュージックフェス関連設置物観測（撤収後：2026-09-22）](20260922-apple-music-fes-teardown.md)
   * [2026-11-05: 弘前市りんご公園 ひろさきりんご収穫祭・時系列統合記録](2026-11-05-applepark-harvest-festival-summary.md)
-* **弘前駅〜中心市街地ルート** (`station-kajimachi`, `station-to-hirosaki-park`, `station-to-otemon`):
+* **弘前駅〜中心市街地ルート** (`station-kajimachi`, `station-to-hirosaki-park`, `station-to-otemon`, `hirosaki-station-to-otemongai`):
   * [2026-08-19: 弘前都市構造物理的観測ログ（弘前駅前〜鍛冶町エリア：2026-08-19）](20260819-station-kajimachi.md)
   * [2026-08-30: 弘前フィールドワーク観測録：弘前駅〜弘前公園（別ルート：2026-08-30）](20260830-station-to-hirosaki-park.md)
   * [2026-09-15: 弘前市内定点観測レポート（2026.09.15）](20260915-station-to-otemon.md)
+  * [2026-12-29: 弘前駅前〜弘前市立観光館 現地観測記録（2026-12-29）](20261229-hirosaki-station-to-tourist-center.md)
 * **岩木山神社** (`iwakisan-jinja`):
   * [2026-09-07: 弘前市・岩木山神社境内 現地観測レポート（2026-09-07）](20260907-iwakisan-jinja.md)
 * **青森県武道館** (`aomoriken-budokan`):
@@ -185,7 +200,7 @@ front matter に series がない記録です（series は補完していませ�
     "@type": "Place",
     "name": "Hirosaki City, Aomori Prefecture, Japan"
   },
-  "temporalCoverage": "2026-08-14/2026-11-16"
+  "temporalCoverage": "2026-08-14/2026-12-29"
 }
 </script>
 
